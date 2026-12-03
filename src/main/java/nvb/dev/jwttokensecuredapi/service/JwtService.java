@@ -2,6 +2,7 @@ package nvb.dev.jwttokensecuredapi.service;
 
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -20,6 +21,9 @@ public class JwtService {
 
     private final JwtEncoder jwtEncoder;
 
+    @Value(value = "${security.jwt.expiration}")
+    private long jwtExpiration;
+
     public String generateToken(Authentication authentication) {
         Instant now = Instant.now();
 
@@ -31,7 +35,7 @@ public class JwtService {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("APP-ISSUER")
                 .issuedAt(now)
-                .expiresAt(now.plusSeconds(900))
+                .expiresAt(now.plusSeconds(jwtExpiration))
                 .subject(authentication.getName())
                 .claim("roles", roles)
                 .build();
