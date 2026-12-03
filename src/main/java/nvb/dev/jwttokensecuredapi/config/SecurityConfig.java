@@ -33,7 +33,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    JwtAuthenticationConverter jwtAuthenticationConverter) {
         return http
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/h2/**"))
+                .csrf(csrf -> csrf.ignoringRequestMatchers("/h2/**").disable())
                 .headers(headers -> headers
                         .frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
                 .sessionManagement(sessionConfig -> sessionConfig
