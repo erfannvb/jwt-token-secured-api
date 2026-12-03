@@ -26,4 +26,6 @@ public class UserEntity {
     @Column(nullable = false)
     private Role role;
 
+    private boolean enabled;
+
 }

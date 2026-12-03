@@ -23,6 +23,7 @@ public class UserService {
                 .username(registerUserRequest.username())
                 .password(hashedPassword)
                 .role(Role.getByName(registerUserRequest.role()))
+                .enabled(true)
                 .build();
 
         UserEntity savedUser = userRepository.save(user);
